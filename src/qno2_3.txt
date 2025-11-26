@@ -1,0 +1,66 @@
+# System Design for Shopify Store Creation Automation
+
+As a Backend developer, I will prefer to use the following technologies:
+
+-Python/FastAPI/LangChain/LangGraph(Agentic AI workflow for store creation)
+-Microservices Architecture
+-Kafka
+-Docker for containerization
+-PostgreSQL for database
+-Redis for caching
+-RabbitMQ/Amazon SQS for messaging
+-Celery for task queue/workers
+-S3 for file storage
+
+# Authentication Service
+- JWT Token Generation and Validation
+- OAuth Implementation for Shopify
+- Handle login/SSO (Google / email-password)
+- Rate limiting per IP
+
+
+# Shopify Automation (Agentic AI workflow for store creation)
+- Use shopify api to create a new store/Shopify store creation agent
+- Create store using Shopify Admin API
+- Install themes
+- Import products via bulk API
+- Set up navigation, policies, blog, pages
+- Configure shipping, taxes, payments
+- Generate invoices and logs everything
+
+
+We can use LangGraph or langChain to implement the agentic AI workflow for store creation.
+- LangGraph:
+    - LangGraph is a framework for building agentic AI workflows.
+    - It provides a set of tools and primitives for building agentic AI workflows.
+    - It is built on top of langChain and provides a higher level of abstraction.
+    - It is more suitable for building complex workflows.
+- langChain:
+    - langChain is a framework for building language model workflows.
+    - It provides a set of tools and primitives for building language model workflows.
+    - It is built on top of langGraph and provides a lower level of abstraction.
+    - It is more suitable for building simple workflows.
+
+
+## QNO:03
+## Optimal database schema for Shopify store creation automation
+## Tables:(PostgreSQL,MySql)
+
+
+## user table:
+- id: int (primary key)
+- name: str
+- email: str
+- password: str (hashed)
+- created_at: datetime
+- updated_at: datetime
+
+Separate table according to the requirements and features we want to implement.
+
+
+## We can store shopify products in database,Transactions,Orders,Customers,etc.
+## If we want to implement stripe we can do that as well in the same database.
+## It mostly depends on the requirements and the features we want to implement.
+
+
+I have Immplemented a warehouse project where product from amazon received using Amazon ASIN Number, we store them,make invoices automation by cron job,and many more features.
